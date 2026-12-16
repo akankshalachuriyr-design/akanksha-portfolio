@@ -29,10 +29,21 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("visible"));
 }
 
-// If assets/profile.jpg is added, display it in the profile frame.
+// Display the profile photo when it loads successfully.
 const portraitImage = document.getElementById("portraitImage");
 const portraitFrame = document.querySelector(".portrait-frame");
-portraitImage.addEventListener("load", () => portraitFrame.classList.add("has-photo"));
-portraitImage.addEventListener("error", () => portraitFrame.classList.remove("has-photo"));
 
-document.getElementById("year").textContent = new Date().getFullYear();
+if (portraitImage && portraitFrame) {
+  const showPhoto = () => portraitFrame.classList.add("has-photo");
+
+  portraitImage.addEventListener("load", showPhoto);
+
+  portraitImage.addEventListener("error", () => {
+    portraitFrame.classList.remove("has-photo");
+  });
+
+  // Check if the image has already loaded.
+  if (portraitImage.complete && portraitImage.naturalWidth > 0) {
+    showPhoto();
+  }
+}
